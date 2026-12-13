@@ -237,6 +237,10 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
         if (s.buys < p.minBuys || s.buyers < p.minBuyers || s.net < p.minNetSol) continue;
         if (s.rise < p.minRise || s.rise > p.maxRise) continue;
         if (s.nearHigh < p.nearHigh || s.maxShare > p.maxBuyerShare) continue;
+        // The newest trades must still be net buying: a burst that has
+        // already turned is distribution, not accumulation. (Sweep note:
+        // loosening breadth to 20 buyers or adding a +60% ladder both
+        // graded far worse on the dev window, so neither is used.)
         if (s.recentNet < p.minRecentNet) continue;
         const score = scoreOf(s);
         const stakeSol = Math.min(p.maxStakeSol, p.baseStakeSol * (0.7 + score * 0.35));
